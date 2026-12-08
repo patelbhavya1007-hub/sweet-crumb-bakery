@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sweet Crumb Bakery | Cakes, Cookies &amp; Pastries</title>
+  <style>
+    :root {
+      --bg: #fdf8f4;
+      --surface: #ffffff;
+      --surface-alt: #f6ece3;
+      --text: #2b1d16;
+      --muted: #6b5347;
+      --accent: #9e3b48;
+      --accent-dark: #7d2c37;
+      --border: #ead9cb;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(43, 29, 22, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border);
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-photo-card {
+      background: var(--surface);
+      padding: 0.75rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 0.6rem;
+      text-align: center;
+    }
+
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-top: 0.2rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.4rem;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .inquire-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .about-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .highlights {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .highlights li {
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .info-item p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .status-msg {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: #eef7ee;
+      color: #1f5c28;
+      border: 1px solid #b9dfb9;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .about-box,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand-title">The Sweet Crumb Bakery</a>
+      <nav aria-label="Primary Navigation">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#order">Order Inquiry</a>
+      </nav>
+      <a href="#order" class="btn btn-primary">Request Order</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Small-Batch Local Bakery</span>
+          <h1>Handcrafted cakes, stuffed cookies &amp; daily treats.</h1>
+          <p>
+            From ribbon-draped celebration cakes, berry and cherry cakes, and chocolate entremets
+            to warm churros, filled donuts, brownies, and macarons—baked fresh for your table.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Explore Treats</a>
+            <a href="#order" class="btn btn-secondary">Custom Cake Inquiry</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-card">
+          <img src="WhatsApp Image 2026-12-08 at 4.43.29 PM_2.jpeg" alt="Cream cake topped with fresh cherries on a plate against a crimson backdrop" />
+          <p class="photo-caption">Custom celebration &amp; occasion cakes made to order</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Freshly Baked</span>
+            <h2>Signature Menu</h2>
+          </div>
+          <p class="section-sub">
+            Select a category to filter or click any item to pre-fill your order request below.
+          </p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter menu by category">
+          <button class="filter-btn active" data-filter="all">All Treats</button>
+          <button class="filter-btn" data-filter="cakes">Cakes</button>
+          <button class="filter-btn" data-filter="cookies-brownies">Cookies &amp; Brownies</button>
+          <button class="filter-btn" data-filter="pastries">Donuts, Churros &amp; More</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.29 PM_2.jpeg" alt="Cream cake topped with fresh cherries and piped rosettes" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Cherry &amp; Cream Cake</h3>
+                <p>Soft sponge layered with whipped cream, piped borders, and fresh cherries.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Cherry & Cream Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.28 PM (2)_2.jpeg" alt="Layer cake with cream filling, chocolate drops, and piped chocolate swirls on a stand" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Chocolate Swirl &amp; Cream Cake</h3>
+                <p>Rich cake layers with smooth cream filling, chocolate drops, and piped swirls.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Chocolate Swirl & Cream Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.28 PM (1)_2.jpeg" alt="Whipped cream cake crowned with strawberries, blueberries, and lit candles" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Berry Harvest Celebration Cake</h3>
+                <p>Light frosted cake piled with strawberries and blueberries over piped swirls.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Berry Harvest Celebration Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.28 PM_2.jpeg" alt="White cake with a pastel pink drip glaze, mini bows, and a satin bow on the side" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Blush Drip &amp; Ribbon Cake</h3>
+                <p>Smooth frosted cake with a pastel pink glaze drip, mini bows, and ribbon accent.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Blush Drip & Ribbon Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.27 PM (1)_2.jpeg" alt="White frosted cake decorated with red hearts and gold sprinkles on a gold board" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Crimson Hearts Cake</h3>
+                <p>Textured white frosting accented with red heart details and gold sprinkles.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Crimson Hearts Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.27 PM_2.jpeg" alt="Glossy dark chocolate dome cake on a crisp base topped with a lacy tuile" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Glazed Chocolate Dome</h3>
+                <p>Sleek mirror-gloss chocolate dome set on a crisp base with a delicate tuile.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Glazed Chocolate Dome">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.26 PM (1)_2.jpeg" alt="Chocolate layer cake with cocoa frosting, chocolate drip, and a lifted slice" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Cocoa Drip Layer Cake</h3>
+                <p>Moist dark chocolate sponge layered with cocoa frosting and a chocolate drip.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Cocoa Drip Layer Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.26 PM_2.jpeg" alt="Creamy cake slice topped with blackberries and a pour of golden honey" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Honey &amp; Blackberry Slice</h3>
+                <p>Soft layered cake topped with creamy icing, blackberries, and a honey drizzle.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Slice / Custom</span>
+                <button type="button" class="inquire-link" data-item="Honey & Blackberry Slice">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.25 PM (2)_2.jpeg" alt="Cream cake topped with a pink satin-look bow and pearls" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Pink Bow Pearl Cake</h3>
+                <p>Smooth frosted tier finished with a cascading pink bow accent and pearl trim.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Pink Bow Pearl Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.25 PM (1)_2.jpeg" alt="Layered square sponge cake with cream, fresh raspberries, and a strawberry on top" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Raspberry &amp; Strawberry Square</h3>
+                <p>Two-layer light sponge with whipped cream and fresh berries between and on top.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Slice / Box</span>
+                <button type="button" class="inquire-link" data-item="Raspberry & Strawberry Square">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.25 PM_2.jpeg" alt="Cream birthday cake with blue script happy birthday and small blue hearts" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Blue Hearts Birthday Cake</h3>
+                <p>Smooth frosted cake decorated with blue script lettering and mini hearts.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Blue Hearts Birthday Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.24 PM (2)_2.jpeg" alt="Multi-layer cake with creamy frosting between layers and two raspberries on top" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Tiered Cream &amp; Raspberry Cake</h3>
+                <p>Generous sponge layers separated by smooth cream and topped with fresh raspberries.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Tiered Cream & Raspberry Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.24 PM (1)_2.jpeg" alt="Cake slice on a server showing berry jam, cream filling, and a raspberry on top" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Raspberry Jam Layer Slice</h3>
+                <p>Tender cake slice filled with berry compote and cream, topped with a raspberry.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Slice / Whole</span>
+                <button type="button" class="inquire-link" data-item="Raspberry Jam Layer Slice">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.29 PM (2)_2.jpeg" alt="White swirled celebration cake with piped base border and lit candle" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Swirl &amp; Ruffle Celebration Cake</h3>
+                <p>Textured swirl top with delicate pearl accents and ruffled piped border.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Swirl & Ruffle Celebration Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cakes">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.29 PM (1)_2.jpeg" alt="Deep maroon birthday cake with gold script in a box" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cakes</span>
+                <h3>Velvet Birthday Box Cake</h3>
+                <p>Richly finished birthday cake with gold rim and custom script message.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Custom Quote</span>
+                <button type="button" class="inquire-link" data-item="Velvet Birthday Box Cake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cookies-brownies">
+            <img src="WhatsApp Image 2026-12-08 at 4.44.19 PM_2.jpeg" alt="Stacked thick stuffed cookies showing chocolate, caramel, cookie, and peanut butter fillings" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cookies &amp; Brownies</span>
+                <h3>Stuffed Bakery Cookies</h3>
+                <p>Thick golden and cocoa cookies loaded with molten chocolate, caramel, or cookie crunch.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Box of 4 / 6</span>
+                <button type="button" class="inquire-link" data-item="Stuffed Bakery Cookies">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="cookies-brownies">
+            <img src="WhatsApp Image 2026-12-08 at 4.44.22 PM (1)_2.jpeg" alt="Fudgy chocolate brownies drizzled and stacked on a ceramic plate" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Cookies &amp; Brownies</span>
+                <h3>Fudge Drizzle Brownies</h3>
+                <p>Dense, fudgy chocolate brownies finished with a ribbon drizzle.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Box of 4 / 6</span>
+                <button type="button" class="inquire-link" data-item="Fudge Drizzle Brownies">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="pastries">
+            <img src="WhatsApp Image 2026-12-08 at 4.44.20 PM (2).jpeg" alt="Stacked sugar-dusted filled donuts with cream, caramel, and chocolate fillings" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Donuts, Churros &amp; More</span>
+                <h3>Sugar-Dusted Filled Donuts</h3>
+                <p>Soft pillowy donuts filled generously with cream, caramel, or rich chocolate.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Box of 4 / 6</span>
+                <button type="button" class="inquire-link" data-item="Sugar-Dusted Filled Donuts">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="pastries">
+            <img src="WhatsApp Image 2026-12-08 at 4.44.22 PM_2.jpeg" alt="Cinnamon-sugar churros served with a cup of melted chocolate dipping sauce" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Donuts, Churros &amp; More</span>
+                <h3>Cinnamon Churros &amp; Dip</h3>
+                <p>Crisp cinnamon-sugar churros paired with smooth dark chocolate dipping sauce.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Serving Box</span>
+                <button type="button" class="inquire-link" data-item="Cinnamon Churros & Dip">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="pastries">
+            <img src="WhatsApp Image 2026-12-08 at 4.44.21 PM_2.jpeg" alt="Assorted pastel and chocolate French macarons stacked on a speckled plate" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Donuts, Churros &amp; More</span>
+                <h3>Assorted Macarons</h3>
+                <p>Delicate almond shells with smooth fillings in assorted flavors.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Box of 6 / 12</span>
+                <button type="button" class="inquire-link" data-item="Assorted Macarons">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="pastries">
+            <img src="WhatsApp Image 2026-12-08 at 4.44.20 PM_2.jpeg" alt="Slice of baked cheesecake on a vintage plate with a fork" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Donuts, Churros &amp; More</span>
+                <h3>Classic Baked Cheesecake</h3>
+                <p>Creamy, lightly caramelized slice over a crisp biscuit crust.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Slice / Whole</span>
+                <button type="button" class="inquire-link" data-item="Classic Baked Cheesecake">Order Item</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="pastries">
+            <img src="WhatsApp Image 2026-12-08 at 4.43.24 PM_2.jpeg" alt="Cocoa-dusted chocolate and cream tart slice on a ceramic plate with a fork" />
+            <div class="card-body">
+              <div>
+                <span class="card-tag">Donuts, Churros &amp; More</span>
+                <h3>Cocoa Cream Tart Slice</h3>
+                <p>Crisp pastry base filled with rich chocolate cream and dusted with cocoa.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">Slice / Whole</span>
+                <button type="button" class="inquire-link" data-item="Cocoa Cream Tart Slice">Order Item</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-box">
+        <div>
+          <span class="eyebrow">About Us</span>
+          <h2>Baked fresh for everyday cravings &amp; milestones.</h2>
+          <p style="color: var(--muted); margin-top: 0.75rem;">
+            The Sweet Crumb Bakery focuses on thoughtful detail—whether that means a custom
+            celebration cake packaged for gifting or a box of warm cookies and pastries shared with
+            friends. Please place custom cake inquiries a few days ahead whenever possible.
+          </p>
+        </div>
+        <ul class="highlights">
+          <li><strong>Custom Occasions:</strong> Birthdays, anniversaries, intimate gatherings, and gift boxes.</li>
+          <li><strong>Assorted Boxes:</strong> Mix-and-match sweet treats for sharing or gifting.</li>
+          <li><strong>Direct Communication:</strong> Confirm flavors, sizing, and pickup details directly with us.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Get In Touch</span>
+            <h2>Order &amp; Custom Inquiry</h2>
+          </div>
+          <p class="section-sub">
+            Send your preferred treat, occasion date, and notes below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <form id="orderForm" novalidate>
+            <label>
+              Your Name
+              <input type="text" id="customerName" name="customerName" placeholder="Enter your full name" required />
+            </label>
+
+            <label>
+              Phone or Email
+              <input type="text" id="customerContact" name="customerContact" placeholder="e.g. +91 98765 43210 or name@example.com" required />
+            </label>
+
+            <label>
+              Selected Treat / Category
+              <select id="treatSelect" name="treatSelect">
+                <option value="Custom Celebration Cake">Custom Celebration Cake</option>
+                <option value="Cherry & Cream Cake">Cherry &amp; Cream Cake</option>
+                <option value="Chocolate Swirl & Cream Cake">Chocolate Swirl &amp; Cream Cake</option>
+                <option value="Berry Harvest Celebration Cake">Berry Harvest Celebration Cake</option>
+                <option value="Blush Drip & Ribbon Cake">Blush Drip &amp; Ribbon Cake</option>
+                <option value="Crimson Hearts Cake">Crimson Hearts Cake</option>
+                <option value="Glazed Chocolate Dome">Glazed Chocolate Dome</option>
+                <option value="Cocoa Drip Layer Cake">Cocoa Drip Layer Cake</option>
+                <option value="Honey & Blackberry Slice">Honey &amp; Blackberry Slice</option>
+                <option value="Pink Bow Pearl Cake">Pink Bow Pearl Cake</option>
+                <option value="Raspberry & Strawberry Square">Raspberry &amp; Strawberry Square</option>
+                <option value="Blue Hearts Birthday Cake">Blue Hearts Birthday Cake</option>
+                <option value="Tiered Cream & Raspberry Cake">Tiered Cream &amp; Raspberry Cake</option>
+                <option value="Raspberry Jam Layer Slice">Raspberry Jam Layer Slice</option>
+                <option value="Swirl & Ruffle Celebration Cake">Swirl &amp; Ruffle Celebration Cake</option>
+                <option value="Velvet Birthday Box Cake">Velvet Birthday Box Cake</option>
+                <option value="Stuffed Bakery Cookies">Stuffed Bakery Cookies</option>
+                <option value="Fudge Drizzle Brownies">Fudge Drizzle Brownies</option>
+                <option value="Sugar-Dusted Filled Donuts">Sugar-Dusted Filled Donuts</option>
+                <option value="Cinnamon Churros & Dip">Cinnamon Churros &amp; Dip</option>
+                <option value="Assorted Macarons">Assorted Macarons</option>
+                <option value="Classic Baked Cheesecake">Classic Baked Cheesecake</option>
+                <option value="Cocoa Cream Tart Slice">Cocoa Cream Tart Slice</option>
+              </select>
+            </label>
+
+            <label>
+              Preferred Date &amp; Notes
+              <textarea id="orderNotes" name="orderNotes" rows="4" placeholder="Share date needed, flavor/filling preferences, or cake message..."></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+            <div class="status-msg" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="info-card">
+            <div class="info-item">
+              <h3>Bakery Hours</h3>
+              <p>Tuesday – Sunday: 10:00 AM – 8:30 PM<br />Monday: By prior custom order only</p>
+            </div>
+            <div class="info-item">
+              <h3>Location &amp; Pickup</h3>
+              <p>Local Pickup &amp; Scheduled Delivery<br />[Insert Street / Neighborhood, City]</p>
+            </div>
+            <div class="info-item">
+              <h3>Direct Contact</h3>
+              <p>Phone: [Insert Phone Number]<br />Email: [Insert Bakery Email]</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>The Sweet Crumb Bakery</span>
+      <span>Freshly baked cakes, cookies &amp; pastries</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#menuGrid .card");
+    const treatSelect = document.getElementById("treatSelect");
+    const inquireButtons = document.querySelectorAll(".inquire-link");
+    const orderForm = document.getElementById("orderForm");
+    const formStatus = document.getElementById("formStatus");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const matches = filter === "all" || card.dataset.category === filter;
+          card.style.display = matches ? "" : "none";
+        });
+      });
+    });
+
+    inquireButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const itemName = button.dataset.item;
+        if (itemName) {
+          treatSelect.value = itemName;
+        }
+        document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("customerName").value.trim();
+      const contactVal = document.getElementById("customerContact").value.trim();
+
+      if (!nameVal || !contactVal) {
+        formStatus.style.display = "block";
+        formStatus.style.background = "#fdf0f0";
+        formStatus.style.color = "#8a1c26";
+        formStatus.style.borderColor = "#f1b8be";
+        formStatus.textContent = "Please enter your name and phone number or email before submitting.";
+        return;
+      }
+
+      formStatus.style.display = "block";
+      formStatus.style.background = "#eef7ee";
+      formStatus.style.color = "#1f5c28";
+      formStatus.style.borderColor = "#b9dfb9";
+      formStatus.textContent = `Thank you, ${nameVal}! Your inquiry for "${treatSelect.value}" has been recorded in this preview.`;
+      orderForm.reset();
+    });
+  </script>
+</body>
+</html>
